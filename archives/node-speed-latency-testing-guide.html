@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机场测评方法论与晚高峰实测记录模板：如何科学评估节点质量 - 机场测评 - 猫客</title>
+  <meta name="description" content="拆解单线程速度、多线程峰值、延迟抖动与流媒体解锁四项核心实测指标，并展示统一的日间与晚高峰对比记录方法。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://catblog.blog/archives/node-speed-latency-testing-guide.html">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"机场测评方法论与晚高峰实测记录模板：如何科学评估节点质量","datePublished":"2027-12-18","dateModified":"2027-12-19","inLanguage":"zh-CN","author":{"@type":"Organization","name":"猫客 编辑部"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://catblog.blog/"},{"@type":"ListItem","position":2,"name":"机场测评","item":"https://catblog.blog/reviews/index.html"},{"@type":"ListItem","position":3,"name":"机场测评方法论与晚高峰实测记录模板","item":"https://catblog.blog/archives/node-speed-latency-testing-guide.html"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+
+<header class="mobile-topbar" role="banner">
+  <a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="32" height="32"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">CATBLOG.BLOG</span></div></a>
+  <details class="mobile-menu"><summary>目录菜单</summary>
+    <nav class="mobile-menu-panel" aria-label="移动端导航">
+      <a href="../index.html">00 首页总览</a><a href="../recommend/index.html">01 机场推荐</a><a href="../knowledge/index.html">02 知识库</a><a href="../tutorials/index.html">03 使用教程</a><a href="../rankings/index.html">04 机场排行</a><a href="../reviews/index.html" class="is-active">05 机场测评</a><a href="../blog/index.html">06 博客文章</a>
+    </nav>
+  </details>
+</header>
+
+<div class="app-shell">
+  <aside class="left-rail" aria-label="全站主导航">
+    <a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="36" height="36"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">机场节点知识库</span></div></a>
+    <div class="rail-group-label">Directory / 核心栏目</div>
+    <nav class="rail-nav">
+      <a href="../index.html"><span class="rail-num">00</span><span>首页总览</span></a>
+      <a href="../recommend/index.html"><span class="rail-num">01</span><span>机场推荐</span></a>
+      <a href="../knowledge/index.html"><span class="rail-num">02</span><span>知识库</span></a>
+      <a href="../tutorials/index.html"><span class="rail-num">03</span><span>使用教程</span></a>
+      <a href="../rankings/index.html"><span class="rail-num">04</span><span>机场排行</span></a>
+      <a href="../reviews/index.html" class="is-active"><span class="rail-num">05</span><span>机场测评</span></a>
+      <a href="../blog/index.html"><span class="rail-num">06</span><span>博客文章</span></a>
+    </nav>
+    <div class="rail-meta"><div class="rail-meta-links"><a href="../about.html">关于</a><a href="../contact.html">联系</a><a href="../privacy.html">隐私</a><a href="../sitemap.xml">Sitemap</a></div><div>&copy; 2027 catblog.blog</div></div>
+  </aside>
+
+  <div class="canvas-wrap">
+<!-- CONTACT_TOPBAR_START -->
+<div class="canvas-topbar">
+  <details class="contact-popover">
+    <summary class="contact-trigger"><span class="contact-dot" aria-hidden="true"></span><span>联络我们 · 商务与勘误</span><span aria-hidden="true">&#9662;</span></summary>
+    <div class="contact-panel" role="region" aria-label="官方联络通道">
+      <div class="contact-panel-head">
+        <div class="contact-panel-title">官方联络通道 · 猫客 编辑部</div>
+        <p class="contact-panel-desc">欢迎就品牌收录合作、套餐价格与测速勘误、广告咨询或技术建议与我们直接沟通，通常于 24 小时内响应。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn" href="mailto:xintangtang888@gmail.com">
+          <div><span class="contact-btn-label">GMAIL · 商务与勘误邮箱</span><span class="contact-btn-val">xintangtang888@gmail.com</span></div>
+          <span class="contact-btn-arrow">发邮件 &nearr;</span>
+        </a>
+        <a class="contact-btn contact-btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">
+          <div><span class="contact-btn-label">TELEGRAM · 即时在线沟通</span><span class="contact-btn-val">@xintangtang</span></div>
+          <span class="contact-btn-arrow">联系 TG &nearr;</span>
+        </a>
+      </div>
+      <div class="contact-panel-foot">
+        <span>响应时间：≤ 24h</span>
+        <a href="../contact.html">完整联络说明 &rarr;</a>
+      </div>
+    </div>
+  </details>
+</div>
+<!-- CONTACT_TOPBAR_END -->
+
+    <main id="main-content" class="canvas-inner" role="main">
+      <nav aria-label="面包屑导航"><ol class="breadcrumb"><li><a href="../index.html">首页</a></li><li><a href="../reviews/index.html">05 机场测评</a></li><li><span aria-current="page">机场测评方法论与晚高峰实测记录模板</span></li></ol></nav>
+
+      <div class="reading-grid">
+        <article class="article-paper">
+          <div class="meta-row"><a class="tag-pill tag-accent" href="../reviews/index.html">05 机场测评</a><span class="tag-pill tag-ok">稳定运行</span><span class="score-badge">8.9 / 10</span></div>
+          <h1>机场测评方法论与晚高峰实测记录模板：如何科学评估节点质量</h1>
+          <div class="article-byline"><span>猫客 编辑部</span><span>发布 2027-12-18</span><span>更新 <time datetime="2027-12-19">2027-12-19</time></span></div>
+
+          <section class="summary-callout"><div class="summary-callout-label">TL;DR / 核心摘要</div><p>拆解单线程速度、多线程峰值、延迟抖动与流媒体解锁四项核心实测指标，并展示统一的日间与晚高峰对比记录方法。</p></section>
+
+          <section class="spec-strip">
+            <div class="spec-strip-head"><span>实测基准参数</span><span class="score-badge">8.9 / 10</span></div>
+            <div class="spec-grid">
+              <div class="spec-cell"><span class="spec-k">参考基准价</span><span class="spec-v">¥20–¥40 / 月</span></div>
+              <div class="spec-cell"><span class="spec-k">测试样本</span><span class="spec-v">200GB 月付主力档</span></div>
+              <div class="spec-cell"><span class="spec-k">协议与线路</span><span class="spec-v">Trojan / SS + IEPL</span></div>
+              <div class="spec-cell"><span class="spec-k">当前状态</span><span class="spec-v">稳定运行</span></div>
+            </div>
+          </section>
+
+          <figure class="article-figure"><img src="../img/cover-node-review-benchmark.svg" alt="晚高峰延迟与速率基准实测曲线图" width="800" height="450"></figure>
+
+          <div class="prose">
+            <h2 id="sec-1">四项核心实测指标</h2>
+            <h3 id="sec-1-1">1. URL-Test 响应延迟与抖动</h3>
+            <p>不仅看单次最低毫秒数，更关注连续 5 分钟的抖动幅度（Jitter）。</p>
+            <h3 id="sec-1-2">2. 单线程 vs 多线程下载速度</h3>
+            <p>单线程速率更贴近网页浏览、拉取代码与视频播放的真实体感；多线程峰值反映节点带宽上限。</p>
+            <h3 id="sec-1-3">3. 晚高峰（20:00–23:00）复测</h3>
+            <p>同一组节点在上午 10:00 与晚间 21:30 各采样一次，对比速率衰减比例，直观判断余量是否充足。</p>
+            <h2 id="sec-2">标准测评记录表（示例口径）</h2>
+            <table>
+              <thead><tr><th>采样地区</th><th>日间延迟</th><th>晚高峰延迟</th><th>晚高峰单线程体感</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td>香港专线 01</td><td>38 ms</td><td>44 ms</td><td>4K 秒开无缓冲</td><td>1x 倍率</td></tr>
+                <tr><td>日本东京 02</td><td>68 ms</td><td>76 ms</td><td>1080P/4K 流畅</td><td>1x 倍率</td></tr>
+                <tr><td>新加坡 03</td><td>74 ms</td><td>85 ms</td><td>办公与检索稳定</td><td>1x 倍率</td></tr>
+              </tbody>
+            </table>
+            <p>结合<a href="../archives/preferred-airport-recommendation-guide.html">首选机场推荐选购指南</a>可更快完成选型对照。</p>
+          </div>
+
+          <!-- RELATED_START -->
+<section class="related-section" aria-label="相关推荐">
+  <div class="related-heading"><h2>相关推荐 · 继续浏览</h2><a href="../blog/index.html">全部 100 篇文章 →</a></div>
+  <div class="related-grid">
+<a class="related-card" href="../archives/proxy-protocols-ss-trojan-vmess-vless.html"><span class="tag-pill" style="align-self:flex-start;">核心指南</span><span class="related-card-title">代理协议知识库：Shadowsocks、Trojan、VMess 与 VLESS 核心差异解析</span></a>
+<a class="related-card" href="../archives/airport-ranking-methodology-and-comparison.html"><span class="tag-pill" style="align-self:flex-start;">核心指南</span><span class="related-card-title">2027 机场综合排行与评估权重说明：透明口径横向对比</span></a>
+<a class="related-card" href="../archives/tutorial-007.html"><span class="tag-pill" style="align-self:flex-start;">实操教程</span><span class="related-card-title">Windows 开启系统代理后 Microsoft Store 与 UWP 应用联网修复</span></a>
+<a class="related-card" href="../archives/brand-flashleap.html"><span class="tag-pill" style="align-self:flex-start;">品牌实测</span><span class="related-card-title">闪跃 FlashLeap 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测</span></a>
+  </div>
+</section>
+<!-- RELATED_END -->
+
+<nav class="post-pager" aria-label="相邻文章">
+            <div class="pager-card"><span class="pager-label">PREV / 上一篇</span><a href="../archives/airport-ranking-methodology-and-comparison.html">2027 机场综合排行与评估权重说明</a></div>
+            <div class="pager-card"><span class="pager-label">NEXT / 下一篇</span><a href="../archives/iepl-hk-jp-sg-peak-hour-review.html">多地区 IEPL 专线实测观察</a></div>
+          </nav>
+        </article>
+
+        <aside class="outline-rail" aria-label="本文目录">
+          <nav class="outline-box">
+            <h2 class="outline-title">On This Page</h2>
+            <ul class="outline-list">
+              <li><a href="#sec-1">四项核心实测指标</a></li>
+              <li class="outline-sub"><a href="#sec-1-1">延迟与抖动</a></li>
+              <li class="outline-sub"><a href="#sec-1-2">单线程与多线程</a></li>
+              <li class="outline-sub"><a href="#sec-1-3">晚高峰复测</a></li>
+              <li><a href="#sec-2">标准测评记录表</a></li>
+            </ul>
+          </nav>
+        
+
+<!-- NEXT_RAIL_START -->
+<div class="next-float-card"><h2 class="outline-title" style="color:var(--accent);">Next / 下一篇继续读</h2><a href="../archives/preferred-airport-recommendation-guide.html">2027 首选机场推荐选购指南：按预算与使用场景匹配稳定方案 &rarr;</a></div>
+<!-- NEXT_RAIL_END -->
+</aside>
+      </div>
+    </main>
+
+    <footer class="canvas-footer" role="contentinfo"><span>&copy; 2027 猫客 (catblog.blog) · 机场节点知识库</span><span><a href="../index.html">首页</a> · <a href="../reviews/index.html">返回机场测评</a></span></footer>
+  </div>
+</div>
+</body>
+</html>

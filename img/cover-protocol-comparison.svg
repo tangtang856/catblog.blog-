@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="代理协议与线路层级对比图示">
+  <rect width="800" height="450" fill="#f1ece2"/>
+  <rect x="36" y="36" width="728" height="378" rx="10" fill="#fffdf9" stroke="#cfc5b4"/>
+  <rect x="68" y="68" width="122" height="28" rx="4" fill="#18181b"/>
+  <text x="129" y="87" text-anchor="middle" fill="#fb923c" font-family="monospace" font-size="13" font-weight="700">SECTION 02</text>
+  <text x="68" y="148" fill="#18181b" font-family="Georgia,serif" font-size="34" font-weight="700">协议原理与线路层级图解</text>
+  <text x="68" y="186" fill="#52525b" font-family="monospace" font-size="16">Shadowsocks · Trojan · VMess · VLESS · IEPL</text>
+  <g transform="translate(68,242)">
+    <rect width="180" height="110" rx="8" fill="#f7f4ee" stroke="#cfc5b4"/>
+    <text x="90" y="48" text-anchor="middle" fill="#18181b" font-family="system-ui,sans-serif" font-size="18" font-weight="700">境外直连</text>
+    <text x="90" y="80" text-anchor="middle" fill="#71717a" font-family="system-ui,sans-serif" font-size="13">成本低 · 易拥堵</text>
+  </g>
+  <line x1="258" y1="297" x2="300" y2="297" stroke="#c2410c" stroke-width="3"/>
+  <g transform="translate(310,242)">
+    <rect width="180" height="110" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="90" y="48" text-anchor="middle" fill="#9a3412" font-family="system-ui,sans-serif" font-size="18" font-weight="700">公网中转</text>
+    <text x="90" y="80" text-anchor="middle" fill="#c2410c" font-family="system-ui,sans-serif" font-size="13">均衡性价比</text>
+  </g>
+  <line x1="500" y1="297" x2="542" y2="297" stroke="#c2410c" stroke-width="3"/>
+  <g transform="translate(552,242)">
+    <rect width="180" height="110" rx="8" fill="#161618"/>
+    <text x="90" y="48" text-anchor="middle" fill="#fffdf9" font-family="system-ui,sans-serif" font-size="18" font-weight="700">IEPL 专线</text>
+    <text x="90" y="80" text-anchor="middle" fill="#fb923c" font-family="system-ui,sans-serif" font-size="13">低延迟 · 高稳定</text>
+  </g>
+</svg>

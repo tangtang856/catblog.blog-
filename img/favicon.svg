@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="猫客 极简优雅猫咪徽标">
+  <defs>
+    <linearGradient id="obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="55%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="goldSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="ivoryCat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Rounded Square -->
+  <rect width="64" height="64" rx="16" fill="url(#obsidian)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#goldSilk)" stroke-width="1.4" opacity="0.65"/>
+
+  <!-- Elegant Golden Crescent Moon -->
+  <path d="M46.5 14.2 A15.5 15.5 0 1 0 51.8 39.8 A12.6 12.6 0 1 1 46.5 14.2 Z" fill="url(#goldSilk)" opacity="0.92"/>
+
+  <!-- Tiny Four-Point Star Sparkle -->
+  <path d="M47 16 L48.1 19.1 L51.2 20.2 L48.1 21.3 L47 24.4 L45.9 21.3 L42.8 20.2 L45.9 19.1 Z" fill="#fef3c7"/>
+
+  <!-- Sleek Minimalist Seated Cat Silhouette -->
+  <path d="M23.5 23.2
+           L21.6 15.2
+           L27.5 19.8
+           C29.1 19.3 31.1 19.3 32.7 19.8
+           L38.6 15.2
+           L36.7 23.2
+           C38.6 25.4 39.2 28.4 38.2 31.2
+           C37.4 33.4 35.8 34.7 35.5 36.2
+           C35.2 38.2 38.8 41.8 39.2 47.4
+           C39.3 49.4 38.2 51 36.2 51
+           H25.2
+           C22.4 51 20.8 48.8 21.2 45.8
+           C21.8 41.2 24.6 38.4 24.6 35.8
+           C24.6 34.2 22.8 33.1 22.1 31.2
+           C21.1 28.4 21.7 25.4 23.5 23.2 Z"
+        fill="url(#ivoryCat)"/>
+
+  <!-- Graceful Curled Tail -->
+  <path d="M37.4 49.2 C43.5 49.2 47.8 45.6 47.2 40.8 C46.8 37.8 44.2 36.6 42.4 37.8"
+        fill="none" stroke="url(#goldSilk)" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Subtle Slanted Minimalist Cat Eyes -->
+  <path d="M25.6 26.8 Q27.5 25.6 29.2 27.1" fill="none" stroke="#18181b" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M34.6 26.8 Q32.7 25.6 31.0 27.1" fill="none" stroke="#18181b" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

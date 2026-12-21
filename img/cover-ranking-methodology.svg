@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="机场排行四维评分权重示意图">
+  <rect width="800" height="450" fill="#161618"/>
+  <rect x="36" y="36" width="728" height="378" rx="10" fill="#1f1f23" stroke="#3f3f46"/>
+  <rect x="68" y="68" width="122" height="28" rx="4" fill="#c2410c"/>
+  <text x="129" y="87" text-anchor="middle" fill="#fffdf9" font-family="monospace" font-size="13" font-weight="700">SECTION 04</text>
+  <text x="68" y="148" fill="#fffdf9" font-family="Georgia,serif" font-size="34" font-weight="700">综合排行四维评分权重</text>
+  <text x="68" y="184" fill="#a1a1aa" font-family="system-ui,sans-serif" font-size="17">公开口径 · 拒绝单一瞬时测速截图误导</text>
+  <g transform="translate(68,228)">
+    <rect width="664" height="34" rx="6" fill="#27272a"/>
+    <rect width="530" height="34" rx="6" fill="#c2410c"/>
+    <text x="16" y="22" fill="#fffdf9" font-family="monospace" font-size="14" font-weight="700">40% 晚高峰稳定性与丢包率</text>
+  </g>
+  <g transform="translate(68,278)">
+    <rect width="664" height="34" rx="6" fill="#27272a"/>
+    <rect width="410" height="34" rx="6" fill="#ea580c"/>
+    <text x="16" y="22" fill="#fffdf9" font-family="monospace" font-size="14" font-weight="700">30% 套餐透明度与性价比</text>
+  </g>
+  <g transform="translate(68,328)">
+    <rect width="664" height="34" rx="6" fill="#27272a"/>
+    <rect width="290" height="34" rx="6" fill="#f97316"/>
+    <text x="16" y="22" fill="#161618" font-family="monospace" font-size="14" font-weight="700">30% 客户端兼容与运维响应</text>
+  </g>
+</svg>

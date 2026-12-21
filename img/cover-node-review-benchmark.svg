@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="晚高峰延迟与速率基准实测曲线图">
+  <rect width="800" height="450" fill="#f1ece2"/>
+  <rect x="36" y="36" width="728" height="378" rx="10" fill="#fffdf9" stroke="#cfc5b4"/>
+  <rect x="68" y="68" width="122" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="129" y="87" text-anchor="middle" fill="#c2410c" font-family="monospace" font-size="13" font-weight="700">SECTION 05</text>
+  <text x="68" y="148" fill="#18181b" font-family="Georgia,serif" font-size="34" font-weight="700">日间 vs 晚高峰实测基准</text>
+  <text x="68" y="184" fill="#52525b" font-family="system-ui,sans-serif" font-size="17">统一宽带环境采样：延迟抖动、单线程速率与流媒体解锁</text>
+  <g stroke="#e5ded1" stroke-width="1">
+    <line x1="68" y1="240" x2="732" y2="240"/>
+    <line x1="68" y1="295" x2="732" y2="295"/>
+    <line x1="68" y1="350" x2="732" y2="350"/>
+  </g>
+  <polyline points="80,330 180,300 280,312 380,265 480,275 580,248 680,256" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="80,355 180,342 280,346 380,322 480,328 580,310 680,316" fill="none" stroke="#18181b" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <circle cx="380" cy="265" r="6" fill="#c2410c"/>
+  <circle cx="580" cy="248" r="6" fill="#c2410c"/>
+</svg>

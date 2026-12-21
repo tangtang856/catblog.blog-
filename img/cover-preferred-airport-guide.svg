@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="首选机场推荐与场景匹配方案对比示意">
+  <rect width="800" height="450" fill="#161618"/>
+  <rect x="36" y="36" width="728" height="378" rx="10" fill="#fffdf9" stroke="#e5ded1"/>
+  <rect x="68" y="68" width="122" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="129" y="87" text-anchor="middle" fill="#c2410c" font-family="monospace" font-size="13" font-weight="700">SECTION 01</text>
+  <text x="68" y="148" fill="#18181b" font-family="Georgia,serif" font-size="34" font-weight="700">首选机场推荐与场景匹配</text>
+  <text x="68" y="186" fill="#52525b" font-family="system-ui,sans-serif" font-size="18">按预算、晚高峰稳定性与多设备需求横向筛选</text>
+  <g transform="translate(68,224)">
+    <rect width="204" height="146" rx="8" fill="#f7f4ee" stroke="#e5ded1"/>
+    <text x="18" y="36" fill="#c2410c" font-family="monospace" font-size="13" font-weight="700">01 / 轻量入门</text>
+    <text x="18" y="72" fill="#18181b" font-family="system-ui,sans-serif" font-size="18" font-weight="700">¥12–¥20 / 月</text>
+    <text x="18" y="102" fill="#52525b" font-family="system-ui,sans-serif" font-size="13">日常查资料与轻度浏览</text>
+    <text x="18" y="124" fill="#71717a" font-family="system-ui,sans-serif" font-size="12">公网中转 · 配置简单</text>
+  </g>
+  <g transform="translate(298,224)">
+    <rect width="204" height="146" rx="8" fill="#161618"/>
+    <text x="18" y="36" fill="#fb923c" font-family="monospace" font-size="13" font-weight="700">02 / 主力稳定</text>
+    <text x="18" y="72" fill="#fffdf9" font-family="system-ui,sans-serif" font-size="18" font-weight="700">¥25–¥45 / 月</text>
+    <text x="18" y="102" fill="#d4d4d8" font-family="system-ui,sans-serif" font-size="13">远程办公与开发调试</text>
+    <text x="18" y="124" fill="#a1a1aa" font-family="system-ui,sans-serif" font-size="12">IEPL 专线 · 低抖动</text>
+  </g>
+  <g transform="translate(528,224)">
+    <rect width="204" height="146" rx="8" fill="#f7f4ee" stroke="#e5ded1"/>
+    <text x="18" y="36" fill="#c2410c" font-family="monospace" font-size="13" font-weight="700">03 / 多端影音</text>
+    <text x="18" y="72" fill="#18181b" font-family="system-ui,sans-serif" font-size="18" font-weight="700">¥30–¥60 / 月</text>
+    <text x="18" y="102" fill="#52525b" font-family="system-ui,sans-serif" font-size="13">高清流媒体与团队共享</text>
+    <text x="18" y="124" fill="#71717a" font-family="system-ui,sans-serif" font-size="12">大流量 · 多地区落地</text>
+  </g>
+</svg>

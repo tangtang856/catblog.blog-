@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="客户端订阅导入与规则分流三步示意图">
+  <rect width="800" height="450" fill="#1f1f23"/>
+  <rect x="36" y="36" width="728" height="378" rx="10" fill="#fffdf9"/>
+  <rect x="68" y="68" width="122" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="129" y="87" text-anchor="middle" fill="#c2410c" font-family="monospace" font-size="13" font-weight="700">SECTION 03</text>
+  <text x="68" y="148" fill="#18181b" font-family="Georgia,serif" font-size="34" font-weight="700">全平台客户端三步上手</text>
+  <text x="68" y="186" fill="#52525b" font-family="system-ui,sans-serif" font-size="18">Windows · macOS · iOS · Android 订阅导入与规则分流</text>
+  <g transform="translate(68,236)">
+    <rect width="198" height="122" rx="8" fill="#f7f4ee" stroke="#e5ded1"/>
+    <text x="20" y="38" fill="#c2410c" font-family="monospace" font-size="14" font-weight="700">STEP 01</text>
+    <text x="20" y="72" fill="#18181b" font-family="system-ui,sans-serif" font-size="17" font-weight="700">导入订阅链接</text>
+    <text x="20" y="98" fill="#71717a" font-family="system-ui,sans-serif" font-size="13">拉取节点配置列表</text>
+  </g>
+  <g transform="translate(301,236)">
+    <rect width="198" height="122" rx="8" fill="#f7f4ee" stroke="#e5ded1"/>
+    <text x="20" y="38" fill="#c2410c" font-family="monospace" font-size="14" font-weight="700">STEP 02</text>
+    <text x="20" y="72" fill="#18181b" font-family="system-ui,sans-serif" font-size="17" font-weight="700">切换 Rule 模式</text>
+    <text x="20" y="98" fill="#71717a" font-family="system-ui,sans-serif" font-size="13">国内直连 · 海外分流</text>
+  </g>
+  <g transform="translate(534,236)">
+    <rect width="198" height="122" rx="8" fill="#161618"/>
+    <text x="20" y="38" fill="#fb923c" font-family="monospace" font-size="14" font-weight="700">STEP 03</text>
+    <text x="20" y="72" fill="#fffdf9" font-family="system-ui,sans-serif" font-size="17" font-weight="700">开启系统代理</text>
+    <text x="20" y="98" fill="#a1a1aa" font-family="system-ui,sans-serif" font-size="13">测速并验证连通性</text>
+  </g>
+</svg>

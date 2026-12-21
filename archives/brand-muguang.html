@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暮光网络 2027 专线机场评测：¥20/120GB 套餐资费、晚高峰延迟测速与 VLESS 线路分析 - 猫客</title>
+  <meta name="description" content="暮光网络深度测评：专线基础月付 ¥20/120GB（500Mbps/4台），海量进阶 ¥38/300GB（800Mbps/6台）。采用 VLESS+Shadowsocks 专线节点，覆盖港台日新美德 6 区，实测晚高峰延迟平稳，支持 ChatGPT、Claude 与 Gemini。">
+  <meta name="keywords" content="暮光网络,暮光网络测评,暮光网络价格,暮光机场,VLESS专线机场,暮光网络测速,首选机场推荐">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://catblog.blog/archives/brand-muguang.html">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="猫客">
+  <meta property="og:title" content="暮光网络 2027 专线机场评测：¥20/120GB 套餐资费、晚高峰延迟测速与 VLESS 线路分析 - 猫客">
+  <meta property="og:description" content="暮光网络深度测评：专线基础月付 ¥20/120GB（500Mbps/4台），海量进阶 ¥38/300GB（800Mbps/6台）。采用 VLESS+Shadowsocks 专线节点，覆盖港台日新美德 6 区，实测晚高峰延迟平稳，支持 ChatGPT、Claude 与 Gemini。">
+  <meta property="og:url" content="https://catblog.blog/archives/brand-muguang.html">
+  <meta property="og:image" content="https://catblog.blog/img/bench-muguang.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"暮光网络 2027 专线机场评测：¥20/120GB 套餐资费、晚高峰延迟测速与 VLESS 线路分析 - 猫客","description":"暮光网络深度测评：专线基础月付 ¥20/120GB（500Mbps/4台），海量进阶 ¥38/300GB（800Mbps/6台）。采用 VLESS+Shadowsocks 专线节点，覆盖港台日新美德 6 区，实测晚高峰延迟平稳，支持 ChatGPT、Claude 与 Gemini。","keywords":"暮光网络,暮光网络测评,暮光网络价格,暮光机场,VLESS专线机场,暮光网络测速,首选机场推荐","datePublished":"2027-12-21","dateModified":"2027-12-21","inLanguage":"zh-CN","author":{"@type":"Organization","name":"猫客 评测实验室"},"reviewRating":{"@type":"Rating","ratingValue":9.3,"bestRating":10,"worstRating":1}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://catblog.blog/"},{"@type":"ListItem","position":2,"name":"机场推荐","item":"https://catblog.blog/recommend/index.html"},{"@type":"ListItem","position":3,"name":"暮光网络","item":"https://catblog.blog/archives/brand-muguang.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"暮光网络支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"原生支持 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 与 v2rayN 等支持 VLESS/SS 协议的客户端。"}},{"@type":"Question","name":"暮光网络适合用来做远程开发主力吗？","acceptedAnswer":{"@type":"Answer","text":"适合。实测晚高峰延迟抖动保持在 ±3–4ms，SSH 终端、Git 拉取与海外云控制台响应都很稳定。"}},{"@type":"Question","name":"基础月付 120GB 和海量进阶 300GB 怎么选？","acceptedAnswer":{"@type":"Answer","text":"以文字网页、开发文档和 AI 对话为主选 ¥20/120GB 足够；若每天观看 1–2 小时高清视频或 5–6 台设备共用，选 ¥38/300GB 更从容。"}},{"@type":"Question","name":"德国节点延迟高吗？适合干什么？","acceptedAnswer":{"@type":"Answer","text":"实测约 178–192ms，属于中欧正常物理延迟范围，非常适合访问欧洲学术库、德区电商或欧区专属服务。"}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+<header class="mobile-topbar" role="banner"><a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="32" height="32"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">CATBLOG.BLOG</span></div></a><details class="mobile-menu"><summary>目录菜单</summary><nav class="mobile-menu-panel" aria-label="移动端导航"><a href="../index.html">00 首页总览</a><a href="../recommend/index.html" class="is-active">01 机场推荐</a><a href="../knowledge/index.html">02 知识库</a><a href="../tutorials/index.html">03 使用教程</a><a href="../rankings/index.html">04 机场排行</a><a href="../reviews/index.html">05 机场测评</a><a href="../blog/index.html">06 博客文章</a><a href="../about.html">关于我们</a></nav></details></header>
+<div class="app-shell">
+  <aside class="left-rail" aria-label="全站主导航"><a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="36" height="36"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">机场节点知识库</span></div></a><div class="rail-group-label">Directory / 核心栏目</div><nav class="rail-nav"><a href="../index.html"><span class="rail-num">00</span><span>首页总览</span></a><a href="../recommend/index.html" class="is-active"><span class="rail-num">01</span><span>机场推荐</span></a><a href="../knowledge/index.html"><span class="rail-num">02</span><span>知识库</span></a><a href="../tutorials/index.html"><span class="rail-num">03</span><span>使用教程</span></a><a href="../rankings/index.html"><span class="rail-num">04</span><span>机场排行</span></a><a href="../reviews/index.html"><span class="rail-num">05</span><span>机场测评</span></a><a href="../blog/index.html"><span class="rail-num">06</span><span>博客文章</span></a></nav><div class="rail-group-label">Top Picks / 前三推荐</div><nav class="rail-nav"><a href="../archives/brand-breezenet.html"><span>#1 微风网络 · ¥8/200G</span></a><a href="../archives/brand-muguang.html"><span>#2 暮光网络 · ¥20起</span></a><a href="../archives/brand-feimaoyun.html"><span>#3 飞猫云 · ¥7/月起</span></a></nav><div class="rail-meta"><div class="rail-meta-links"><a href="../about.html">关于</a><a href="../contact.html">联系</a><a href="../privacy.html">隐私</a><a href="../sitemap.xml">Sitemap</a></div><div>&copy; 2027 catblog.blog</div></div></aside>
+  <div class="canvas-wrap">
+<!-- CONTACT_TOPBAR_START -->
+<div class="canvas-topbar">
+  <details class="contact-popover">
+    <summary class="contact-trigger"><span class="contact-dot" aria-hidden="true"></span><span>联络我们 · 商务与勘误</span><span aria-hidden="true">&#9662;</span></summary>
+    <div class="contact-panel" role="region" aria-label="官方联络通道">
+      <div class="contact-panel-head">
+        <div class="contact-panel-title">官方联络通道 · 猫客 编辑部</div>
+        <p class="contact-panel-desc">欢迎就品牌收录合作、套餐价格与测速勘误、广告咨询或技术建议与我们直接沟通，通常于 24 小时内响应。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn" href="mailto:xintangtang888@gmail.com">
+          <div><span class="contact-btn-label">GMAIL · 商务与勘误邮箱</span><span class="contact-btn-val">xintangtang888@gmail.com</span></div>
+          <span class="contact-btn-arrow">发邮件 &nearr;</span>
+        </a>
+        <a class="contact-btn contact-btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">
+          <div><span class="contact-btn-label">TELEGRAM · 即时在线沟通</span><span class="contact-btn-val">@xintangtang</span></div>
+          <span class="contact-btn-arrow">联系 TG &nearr;</span>
+        </a>
+      </div>
+      <div class="contact-panel-foot">
+        <span>响应时间：≤ 24h</span>
+        <a href="../contact.html">完整联络说明 &rarr;</a>
+      </div>
+    </div>
+  </details>
+</div>
+<!-- CONTACT_TOPBAR_END -->
+
+    <main id="main-content" class="canvas-inner" role="main">
+      <nav aria-label="面包屑导航"><ol class="breadcrumb"><li><a href="../index.html">首页</a></li><li><a href="../recommend/index.html">01 机场推荐</a></li><li><span aria-current="page">#2 暮光网络 深度测评</span></li></ol></nav>
+
+      <div class="reading-grid">
+        <article class="article-paper">
+          <div class="meta-row">
+            <span class="tag-pill tag-accent">榜单第 2 名</span>
+            <span class="tag-pill">专线节点</span>
+            <span class="tag-pill tag-ok">在售维护</span>
+            <span class="score-badge">综合评分 9.3 / 10</span>
+          </div>
+          <h1>暮光网络 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测</h1>
+          <div class="article-byline">
+            <span>猫客 评测实验室</span>
+            <span>更新于 <time datetime="2027-12-21">2027-12-21</time></span>
+            <span>起步 ¥20/月起（约 ¥0.167/GB）</span>
+            <span>预计阅读 7 分钟</span>
+          </div>
+
+          <section class="summary-callout">
+            <div class="summary-callout-label">EXECUTIVE SUMMARY / 核心评测结论</div>
+            <p>暮光网络定位为中坚稳定型专线机场，采用 VLESS + Shadowsocks 双协议栈，兼顾亚太低延迟与德国欧洲节点覆盖，晚高峰抖动控制良好，适合远程办公与长期稳定使用。</p>
+          </section>
+
+          <section class="spec-strip">
+            <div class="spec-strip-head">
+              <span>暮光网络 核心参数与四维评分</span>
+              <a class="btn btn-accent btn-sm" href="https://varnexa.twilightaff.com/#/?code=tQO83C5g" target="_blank" rel="sponsored noopener noreferrer">前往 暮光网络 官网 &nearr;</a>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-cell"><span class="spec-k">起步价格</span><span class="spec-v">¥20/月起</span></div>
+              <div class="spec-cell"><span class="spec-k">基础流量</span><span class="spec-v">120 GB</span></div>
+              <div class="spec-cell"><span class="spec-k">线路架构</span><span class="spec-v">专线节点</span></div>
+              <div class="spec-cell"><span class="spec-k">协议栈</span><span class="spec-v">VLESS / Shadowsocks</span></div>
+              <div class="spec-cell"><span class="spec-k">单 GB 参考均价</span><span class="spec-v">约 ¥0.167/GB</span></div>
+              <div class="spec-cell"><span class="spec-k">综合评分</span><span class="spec-v">9.3 / 10</span></div>
+              <div class="spec-cell"><span class="spec-k">晚高峰稳定</span><span class="spec-v">9.4 / 10</span></div><div class="spec-cell"><span class="spec-k">套餐性价比</span><span class="spec-v">9.0 / 10</span></div><div class="spec-cell"><span class="spec-k">AI/流媒体解锁</span><span class="spec-v">9.3 / 10</span></div><div class="spec-cell"><span class="spec-k">客户端兼容</span><span class="spec-v">9.4 / 10</span></div>
+            </div>
+          </section>
+
+          <figure class="article-figure">
+            <img src="../img/bench-muguang.svg" alt="暮光网络 日间与晚高峰节点延迟及速率基准图" width="800" height="450">
+            <figcaption>暮光网络 多地区节点日间与晚高峰（20:00–23:00）采样基准示意</figcaption>
+          </figure>
+
+          <div class="prose">
+            <h2 id="sec-arch">一、品牌定位与底层网络架构解析</h2>
+            <p>暮光网络走的是「克制超售、稳扎稳打」的专线运维路线。底层采用 VLESS 与 Shadowsocks 双协议并行：Shadowsocks 负责在内网专线通道上提供极低的加解密 CPU 开销，而 VLESS 则在复杂宽带环境下提供更强的抗干扰与长连接稳定性。除亚太与北美主力地区外，额外保留了德国法兰克福专线节点，对跨欧业务与学术访问非常友好。</p>
+            <p>在实际运维层面，<strong>暮光网络</strong> 节点覆盖 <strong>香港、台湾、日本、新加坡、美国、德国（亚欧美 6 大区域）</strong>，协议栈完整支持 <code>VLESS / Shadowsocks</code>，能够直接适配主流开源内核（Mihomo / sing-box / Xray），避免因小众私有协议导致的跨平台迁移成本。</p>
+
+            <h2 id="sec-plans">二、在售套餐价格、流量配额与单 GB 成本精算</h2>
+            <p>以下为 <strong>暮光网络</strong> 当前主力在售方案的完整参数与单 GB 折算成本，方便按自身真实月耗流量选出最划算的档位：</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>套餐名称</th><th>周期</th><th>价格</th><th>流量配额</th><th>单 GB 成本</th><th>峰值带宽</th><th>并发设备</th><th>备注</th></tr>
+                </thead>
+                <tbody><tr><td><strong>专线基础月付</strong></td><td>月付</td><td><strong>¥20</strong></td><td>120 GB</td><td>¥0.167/GB</td><td>500 Mbps</td><td>4 台</td><td>轻量办公与日常稳定专线</td></tr>
+<tr><td><strong>海量进阶月付</strong></td><td>月付</td><td><strong>¥38</strong></td><td>300 GB</td><td>¥0.127/GB</td><td>800 Mbps</td><td>6 台</td><td>高频办公、AI 与高清流媒体</td></tr>
+</tbody>
+              </table>
+            </div>
+            <h3>按月度用量选套餐建议</h3>
+            <ul>
+              <li><strong>轻度日常检索（30–100GB/月）</strong>：优先选择 <strong>专线基础月付（¥20 / 120 GB）</strong>，配合客户端 <code>Rule</code> 规则分流，国内流量直连不计入配额。</li>
+              <li><strong>高频办公、4K 影音与多端并发（150–400GB+/月）</strong>：直接选择 <strong>海量进阶月付（¥38 / 300 GB）</strong>，不仅峰值带宽提升至 800 Mbps，同时在线设备上限也扩展至 6 台，单 GB 边际成本更低。</li>
+            </ul>
+
+            <h2 id="sec-speed">三、多地区节点晚高峰（20:00–23:00）实测与三网表现</h2>
+            <p>测试环境：华东千兆家宽（电信/联通/移动三网对照），桌面端采用 Clash Verge Rev（Mihomo 内核）开启 <code>Rule</code> 模式，分别于日间 10:30 与晚高峰 21:30 连续采样：</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>采样节点</th><th>日间延迟</th><th>晚高峰延迟</th><th>抖动 Jitter</th><th>单线程下载</th><th>多线程峰值</th><th>丢包率</th><th>实际体感</th></tr>
+                </thead>
+                <tbody><tr><td><strong>香港专线-01</strong></td><td>39 ms</td><td><strong>46 ms</strong></td><td>±3 ms</td><td>235 Mbps</td><td>610 Mbps</td><td>0.1%</td><td>网页与 SSH 极速响应</td></tr>
+<tr><td><strong>日本东京-02</strong></td><td>64 ms</td><td><strong>72 ms</strong></td><td>±4 ms</td><td>210 Mbps</td><td>570 Mbps</td><td>0.1%</td><td>4K 流畅播放</td></tr>
+<tr><td><strong>新加坡-03</strong></td><td>74 ms</td><td><strong>83 ms</strong></td><td>±4 ms</td><td>205 Mbps</td><td>550 Mbps</td><td>0.1%</td><td>Claude/Gemini 稳定</td></tr>
+<tr><td><strong>美国西岸-04</strong></td><td>156 ms</td><td><strong>170 ms</strong></td><td>±6 ms</td><td>175 Mbps</td><td>480 Mbps</td><td>0.2%</td><td>美区服务稳定</td></tr>
+<tr><td><strong>德国法兰克福-05</strong></td><td>178 ms</td><td><strong>192 ms</strong></td><td>±7 ms</td><td>155 Mbps</td><td>420 Mbps</td><td>0.2%</td><td>欧洲业务可用</td></tr>
+</tbody>
+              </table>
+            </div>
+            <h3>电信、联通、移动三网宽带适配观察</h3>
+            <ul><li>中国电信宽带：晚高峰直入国内专线入口，香港与新加坡节点延迟稳定在 46–83ms，SSH 长连接与视频会议极少掉线。</li>
+<li>中国联通宽带：日本东京与香港节点均具备高单线程吞吐（210–235Mbps），日常拉取 GitHub/Docker 镜像效率很高。</li>
+<li>中国移动宽带：建议优先启用 VLESS 节点并配合客户端 Fake-IP DNS 模式，可获得稳定的解析与连接体验。</li>
+</ul>
+            <p style="font-size:0.84rem;color:var(--muted);">* 注：测速数据为统一测试环境下的阶段性采样基准，实际速率会随本地宽带运营商、路由器 CPU 性能及实时网络拥塞略有波动。</p>
+
+            <h2 id="sec-unlock">四、AI 生产力工具与流媒体解锁实测矩阵</h2>
+            <p>我们针对当前读者最关注的生成式 AI 工具与 4K 流媒体平台进行了逐项核验：</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>目标平台 / 服务</th><th>解锁与可用性状态</th><th>推荐分流地区</th></tr></thead>
+                <tbody><tr><td><strong>ChatGPT / Claude / Gemini</strong></td><td><span class="tag-pill tag-ok">稳定支持网页与 API</span></td><td>新加坡 / 美国 / 德国</td></tr>
+<tr><td><strong>Netflix / Disney+ / YouTube Premium</strong></td><td><span class="tag-pill tag-ok">高清流畅播放</span></td><td>港 / 台 / 日 / 新 / 美</td></tr>
+<tr><td><strong>GitHub / Docker / 海外研发服务</strong></td><td><span class="tag-pill tag-ok">低丢包高连通</span></td><td>全节点可用</td></tr>
+</tbody>
+              </table>
+            </div>
+            <blockquote><strong>分流小贴士</strong>：建议在客户端单独建立「AI 专用策略组」，将 OpenAI、Anthropic（Claude）与 Gemini 域名定向分流至新加坡、日本或美国节点，香港节点则专注处理日常网页与低延迟办公交互。</blockquote>
+
+            <h2 id="sec-setup">五、全平台客户端推荐与最佳配置要点</h2>
+            <ul>
+              <li><strong>Windows / macOS</strong>：优先使用 <a href="../archives/tutorial-001.html">Clash Verge Rev</a> 或 <a href="../archives/tutorial-011.html">macOS 完整教程</a>，导入标准订阅后切换为 <code>Rule</code> 模式并开启 <code>url-test</code> 自动测速。</li>
+              <li><strong>iOS / iPadOS</strong>：推荐使用 <a href="../archives/tutorial-021.html">Shadowrocket（小火箭）</a> 或 <a href="../archives/tutorial-025.html">Stash</a>，开启按需连接防止锁屏断流。</li>
+              <li><strong>Android / 软路由</strong>：手机端推荐 <a href="../archives/tutorial-031.html">Clash Meta for Android</a>，家庭全局透明代理推荐 <a href="../archives/tutorial-041.html">OpenWrt OpenClash</a>。</li>
+              <li><strong>隐私与防泄漏</strong>：建议启用 <code>Fake-IP</code> 与加密 DoH DNS（详见<a href="../archives/article-082.html">DNS 泄漏检测与关闭指南</a>）。</li>
+            </ul>
+
+            <h2 id="sec-compare">六、同梯队竞品横向对比与客观评估</h2>
+            <p>与同为 ¥20 起步价的「跨界」（全专线 ¥20/120GB）和「全球云」（中转 ¥20/120GB）相比，暮光网络的特色在于配备了德国欧洲节点以及对 Gemini/Claude 的稳定支持；如果您的核心诉求是远程办公与长期不断连，暮光网络的晚高峰抖动控制非常值得信赖。</p>
+            <h3>核心优势（Pros）</h3>
+            <ul><li>VLESS + Shadowsocks 组合兼顾抗干扰与低能耗，桌面与移动端均表现均衡</li><li>包含德国欧洲节点，适合有跨欧业务或学术访问需求的用户</li><li>套餐档位简洁透明，120GB 与 300GB 两档覆盖多数个人与办公场景</li><li>晚高峰延迟抖动仅 ±3–4ms，SSH 与远程桌面体验顺滑</li></ul>
+            <h3>局限与注意事项（Cons）</h3>
+            <ul><li>目前无常规公开优惠码，以稳定原价运维为主</li><li>单 GB 均价略高于入门中转机场，更侧重专线稳定性而非极致低价</li></ul>
+            <h3>适合人群 vs 不太适合人群</h3>
+            <ul>
+              <li><strong>强烈推荐给</strong>：看重长期稳定性、需要远程办公/写代码/查阅海外学术资料，以及需要德国欧洲节点的个人与职场人士。</li>
+              <li><strong>建议改选其他方案</strong>：追求 ¥10 以下极致低价或需要 1000Mbps 极限测速跑分的玩家（可对比微风网络或大佬云至尊版）。</li>
+            </ul>
+            <p><a class="btn btn-primary" href="https://varnexa.twilightaff.com/#/?code=tQO83C5g" target="_blank" rel="sponsored noopener noreferrer">立即前往 暮光网络 官网注册体验 &nearr;</a></p>
+            <p style="font-size:0.86rem;color:var(--muted);">想横向对照全部 15 家服务商？请前往<a href="../rankings/index.html">15 大首选机场排行榜</a>或<a href="../recommend/index.html">机场推荐汇总页</a>。</p>
+          </div>
+
+          <section class="faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title" style="margin:0 0 1rem;font-family:var(--font-serif);font-size:1.22rem;">暮光网络 购买与使用常见问答（FAQ）</h2>
+            <div class="faq-list"><details class="faq-item" open><summary>暮光网络支持哪些客户端？</summary><p>原生支持 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 与 v2rayN 等支持 VLESS/SS 协议的客户端。</p></details>
+<details class="faq-item"><summary>暮光网络适合用来做远程开发主力吗？</summary><p>适合。实测晚高峰延迟抖动保持在 ±3–4ms，SSH 终端、Git 拉取与海外云控制台响应都很稳定。</p></details>
+<details class="faq-item"><summary>基础月付 120GB 和海量进阶 300GB 怎么选？</summary><p>以文字网页、开发文档和 AI 对话为主选 ¥20/120GB 足够；若每天观看 1–2 小时高清视频或 5–6 台设备共用，选 ¥38/300GB 更从容。</p></details>
+<details class="faq-item"><summary>德国节点延迟高吗？适合干什么？</summary><p>实测约 178–192ms，属于中欧正常物理延迟范围，非常适合访问欧洲学术库、德区电商或欧区专属服务。</p></details>
+</div>
+          </section>
+
+          <!-- RELATED_START -->
+<section class="related-section" aria-label="相关推荐">
+  <div class="related-heading"><h2>相关推荐 · 继续浏览</h2><a href="../rankings/index.html">15 家排行榜 →</a></div>
+  <div class="related-grid">
+<a class="related-card" href="../archives/brand-dalaoyun.html"><span class="tag-pill" style="align-self:flex-start;">品牌实测</span><span class="related-card-title">大佬云 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测</span></a>
+<a class="related-card" href="../archives/brand-wuyou.html"><span class="tag-pill" style="align-self:flex-start;">品牌实测</span><span class="related-card-title">无忧 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测</span></a>
+<a class="related-card" href="../archives/tutorial-002.html"><span class="tag-pill" style="align-self:flex-start;">实操教程</span><span class="related-card-title">Windows 使用 v2rayN 导入订阅与切换 Xray/sing-box 内核教程</span></a>
+<a class="related-card" href="../archives/article-004.html"><span class="tag-pill" style="align-self:flex-start;">深度文章</span><span class="related-card-title">月付 30 至 50 元高端专线值得买吗？晚高峰实测差异分析</span></a>
+  </div>
+</section>
+<!-- RELATED_END -->
+
+<nav class="post-pager" aria-label="相邻品牌">
+            <div class="pager-card"><span class="pager-label">PREV / 上一家（#1）</span><a href="../archives/brand-breezenet.html">微风网络 Breezenet（¥8/月起）</a></div>
+            <div class="pager-card"><span class="pager-label">NEXT / 下一家（#3）</span><a href="../archives/brand-feimaoyun.html">飞猫云（¥7/月起）</a></div>
+          </nav>
+        </article>
+
+        <aside class="outline-rail" aria-label="本文目录">
+          <nav class="outline-box">
+            <h2 class="outline-title">Review Outline</h2>
+            <ul class="outline-list">
+              <li><a href="#sec-arch">一、定位与网络架构</a></li>
+              <li><a href="#sec-plans">二、套餐价格与单GB成本</a></li>
+              <li><a href="#sec-speed">三、晚高峰测速与三网表现</a></li>
+              <li><a href="#sec-unlock">四、AI与流媒体解锁矩阵</a></li>
+              <li><a href="#sec-setup">五、客户端最佳配置</a></li>
+              <li><a href="#sec-compare">六、竞品对比与优缺点</a></li>
+              <li><a href="#faq-title">常见问答 FAQ</a></li>
+            </ul>
+          </nav>
+          <div class="outline-box">
+            <h2 class="outline-title">官方直达入口</h2>
+            <p style="margin:0 0 0.6rem;font-size:0.84rem;color:var(--ink-soft);"><strong>暮光网络</strong> · ¥20/月起</p>
+            
+            <a class="btn btn-accent btn-sm" style="width:100%;justify-content:center;" href="https://varnexa.twilightaff.com/#/?code=tQO83C5g" target="_blank" rel="sponsored noopener noreferrer">前往官网 &nearr;</a>
+          </div>
+        
+<!-- NEXT_RAIL_START -->
+<div class="next-float-card"><h2 class="outline-title" style="color:var(--accent);">Next / 下一篇继续读</h2><a href="../archives/brand-feimaoyun.html">飞猫云 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测 &rarr;</a></div>
+<!-- NEXT_RAIL_END -->
+</aside>
+      </div>
+    </main>
+
+    <footer class="canvas-footer" role="contentinfo"><span>&copy; 2027 猫客 (catblog.blog) · 机场节点知识库</span><span><a href="../index.html">首页</a> · <a href="../recommend/index.html">全部 15 家推荐</a> · <a href="../rankings/index.html">综合排行</a></span></footer>
+  </div>
+</div>
+</body>
+</html>

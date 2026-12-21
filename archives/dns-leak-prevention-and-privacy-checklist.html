@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用代理节点时的 DNS 防泄漏与隐私安全实践清单 - 博客文章 - 猫客</title>
+  <meta name="description" content="从普通用户视角梳理日常使用机场节点时容易忽略的隐私与安全细节，包括 HTTPS 端到端加密、Fake-IP 与 DoH 配置、订阅链接保管以及浏览器隔离习惯。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://catblog.blog/archives/dns-leak-prevention-and-privacy-checklist.html">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"使用代理节点时的 DNS 防泄漏与隐私安全实践清单","datePublished":"2027-12-17","dateModified":"2027-12-18","inLanguage":"zh-CN","author":{"@type":"Organization","name":"猫客 编辑部"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://catblog.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://catblog.blog/blog/index.html"},{"@type":"ListItem","position":3,"name":"DNS 防泄漏与隐私安全实践清单","item":"https://catblog.blog/archives/dns-leak-prevention-and-privacy-checklist.html"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+
+<header class="mobile-topbar" role="banner">
+  <a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="32" height="32"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">CATBLOG.BLOG</span></div></a>
+  <details class="mobile-menu"><summary>目录菜单</summary>
+    <nav class="mobile-menu-panel" aria-label="移动端导航">
+      <a href="../index.html">00 首页总览</a><a href="../recommend/index.html">01 机场推荐</a><a href="../knowledge/index.html">02 知识库</a><a href="../tutorials/index.html">03 使用教程</a><a href="../rankings/index.html">04 机场排行</a><a href="../reviews/index.html">05 机场测评</a><a href="../blog/index.html" class="is-active">06 博客文章</a>
+    </nav>
+  </details>
+</header>
+
+<div class="app-shell">
+  <aside class="left-rail" aria-label="全站主导航">
+    <a class="rail-brand" href="../index.html"><img class="rail-brand-mark" src="../img/favicon.svg" alt="猫客 标识" width="36" height="36"><div><span class="rail-brand-name">猫客</span><span class="rail-brand-sub">机场节点知识库</span></div></a>
+    <div class="rail-group-label">Directory / 核心栏目</div>
+    <nav class="rail-nav">
+      <a href="../index.html"><span class="rail-num">00</span><span>首页总览</span></a>
+      <a href="../recommend/index.html"><span class="rail-num">01</span><span>机场推荐</span></a>
+      <a href="../knowledge/index.html"><span class="rail-num">02</span><span>知识库</span></a>
+      <a href="../tutorials/index.html"><span class="rail-num">03</span><span>使用教程</span></a>
+      <a href="../rankings/index.html"><span class="rail-num">04</span><span>机场排行</span></a>
+      <a href="../reviews/index.html"><span class="rail-num">05</span><span>机场测评</span></a>
+      <a href="../blog/index.html" class="is-active"><span class="rail-num">06</span><span>博客文章</span></a>
+    </nav>
+    <div class="rail-meta"><div class="rail-meta-links"><a href="../about.html">关于</a><a href="../contact.html">联系</a><a href="../privacy.html">隐私</a><a href="../sitemap.xml">Sitemap</a></div><div>&copy; 2027 catblog.blog</div></div>
+  </aside>
+
+  <div class="canvas-wrap">
+<!-- CONTACT_TOPBAR_START -->
+<div class="canvas-topbar">
+  <details class="contact-popover">
+    <summary class="contact-trigger"><span class="contact-dot" aria-hidden="true"></span><span>联络我们 · 商务与勘误</span><span aria-hidden="true">&#9662;</span></summary>
+    <div class="contact-panel" role="region" aria-label="官方联络通道">
+      <div class="contact-panel-head">
+        <div class="contact-panel-title">官方联络通道 · 猫客 编辑部</div>
+        <p class="contact-panel-desc">欢迎就品牌收录合作、套餐价格与测速勘误、广告咨询或技术建议与我们直接沟通，通常于 24 小时内响应。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-btn" href="mailto:xintangtang888@gmail.com">
+          <div><span class="contact-btn-label">GMAIL · 商务与勘误邮箱</span><span class="contact-btn-val">xintangtang888@gmail.com</span></div>
+          <span class="contact-btn-arrow">发邮件 &nearr;</span>
+        </a>
+        <a class="contact-btn contact-btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">
+          <div><span class="contact-btn-label">TELEGRAM · 即时在线沟通</span><span class="contact-btn-val">@xintangtang</span></div>
+          <span class="contact-btn-arrow">联系 TG &nearr;</span>
+        </a>
+      </div>
+      <div class="contact-panel-foot">
+        <span>响应时间：≤ 24h</span>
+        <a href="../contact.html">完整联络说明 &rarr;</a>
+      </div>
+    </div>
+  </details>
+</div>
+<!-- CONTACT_TOPBAR_END -->
+
+    <main id="main-content" class="canvas-inner" role="main">
+      <nav aria-label="面包屑导航"><ol class="breadcrumb"><li><a href="../index.html">首页</a></li><li><a href="../blog/index.html">06 博客文章</a></li><li><span aria-current="page">DNS 防泄漏与隐私安全实践清单</span></li></ol></nav>
+
+      <div class="reading-grid">
+        <article class="article-paper">
+          <div class="meta-row"><a class="tag-pill tag-accent" href="../blog/index.html">06 博客文章</a><span class="tag-pill">进阶优化</span></div>
+          <h1>使用代理节点时的 DNS 防泄漏与隐私安全实践清单</h1>
+          <div class="article-byline"><span>猫客 编辑部</span><span>发布 2027-12-17</span><span>更新 <time datetime="2027-12-18">2027-12-18</time></span></div>
+
+          <section class="summary-callout"><div class="summary-callout-label">TL;DR / 核心摘要</div><p>从普通用户视角梳理日常使用机场节点时容易忽略的隐私与安全细节，包括 HTTPS 端到端加密、Fake-IP 与 DoH 配置、订阅链接保管以及浏览器隔离习惯。</p></section>
+
+          <figure class="article-figure"><img src="../img/cover-network-routing-blog.svg" alt="隐私安全与 DNS 防泄漏笔记图示" width="800" height="450"></figure>
+
+          <div class="prose">
+            <h2 id="sec-1">1. 确认目标网站启用 HTTPS</h2>
+            <p>现代主流网站普遍采用 TLS/HTTPS 加密，中转节点无法读取加密后的网页正文与表单内容。登录重要账号时请留意地址栏加密锁状态。</p>
+            <h2 id="sec-2">2. 启用加密 DNS（DoH / DoT）与合理分流</h2>
+            <p>在客户端配置中启用 <code>Fake-IP</code> 或 DoH，可减少本地 DNS 污染导致的解析异常或访问绕路。</p>
+            <h2 id="sec-3">3. 妥善保管订阅地址</h2>
+            <p>不要在公开社群或截图里暴露完整订阅 URL；更换设备或怀疑泄露时及时在后台重置订阅密钥。</p>
+            <h2 id="sec-4">4. 区分工作环境与普通浏览</h2>
+            <p>涉及网银或企业内网的操作建议通过规则分流直连，或使用独立浏览器配置文件。延伸阅读：<a href="../knowledge/index.html">机场节点知识库</a>与<a href="../tutorials/index.html">使用教程</a>。</p>
+          </div>
+
+          <!-- RELATED_START -->
+<section class="related-section" aria-label="相关推荐">
+  <div class="related-heading"><h2>相关推荐 · 继续浏览</h2><a href="../blog/index.html">全部 100 篇文章 →</a></div>
+  <div class="related-grid">
+<a class="related-card" href="../archives/line-types-direct-relay-iepl.html"><span class="tag-pill" style="align-self:flex-start;">核心指南</span><span class="related-card-title">直连、公网中转与 IEPL 专线有什么区别？一文看懂机场线路层级</span></a>
+<a class="related-card" href="../archives/node-speed-latency-testing-guide.html"><span class="tag-pill" style="align-self:flex-start;">核心指南</span><span class="related-card-title">机场测评方法论与晚高峰实测记录模板：如何科学评估节点质量</span></a>
+<a class="related-card" href="../archives/tutorial-004.html"><span class="tag-pill" style="align-self:flex-start;">实操教程</span><span class="related-card-title">Windows 配置开机自启与静默最小化托盘运行指南</span></a>
+<a class="related-card" href="../archives/brand-dalaoyun.html"><span class="tag-pill" style="align-self:flex-start;">品牌实测</span><span class="related-card-title">大佬云 2027 专业深度测评：架构解析、套餐资费与晚高峰节点实测</span></a>
+  </div>
+</section>
+<!-- RELATED_END -->
+
+<nav class="post-pager" aria-label="相邻文章">
+            <div class="pager-card"><span class="pager-label">PREV / 上一篇</span><a href="../archives/iepl-hk-jp-sg-peak-hour-review.html">多地区 IEPL 专线实测观察</a></div>
+            <div class="pager-card"><span class="pager-label">NEXT / 下一篇</span><a href="../archives/preferred-airport-recommendation-guide.html">2027 首选机场推荐选购指南</a></div>
+          </nav>
+        </article>
+
+        <aside class="outline-rail" aria-label="本文目录">
+          <nav class="outline-box">
+            <h2 class="outline-title">On This Page</h2>
+            <ul class="outline-list">
+              <li><a href="#sec-1">1. 确认网站启用 HTTPS</a></li>
+              <li><a href="#sec-2">2. 启用加密 DNS 与分流</a></li>
+              <li><a href="#sec-3">3. 妥善保管订阅地址</a></li>
+              <li><a href="#sec-4">4. 区分工作与普通浏览</a></li>
+            </ul>
+          </nav>
+        
+
+<!-- NEXT_RAIL_START -->
+<div class="next-float-card"><h2 class="outline-title" style="color:var(--accent);">Next / 下一篇继续读</h2><a href="../archives/iepl-hk-jp-sg-peak-hour-review.html">多地区 IEPL 专线实测观察：香港、日本与新加坡节点晚高峰对比 &rarr;</a></div>
+<!-- NEXT_RAIL_END -->
+</aside>
+      </div>
+    </main>
+
+    <footer class="canvas-footer" role="contentinfo"><span>&copy; 2027 猫客 (catblog.blog) · 机场节点知识库</span><span><a href="../index.html">首页</a> · <a href="../blog/index.html">返回博客文章</a></span></footer>
+  </div>
+</div>
+</body>
+</html>
